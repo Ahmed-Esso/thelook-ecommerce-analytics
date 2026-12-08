@@ -1,0 +1,87 @@
+table fact_returns
+	lineageTag: 790a707a-9ea1-439f-9c55-51b2d6b38422
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		lineageTag: 1a556ba0-39a6-4af5-9ca6-8c029bf89497
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column order_id
+		dataType: int64
+		lineageTag: 80070f0c-cfe5-44d4-a6f0-c9dc1c3b857f
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		lineageTag: ded39b7a-2483-432f-b0f0-748bfdce40cc
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column delivery_date_key
+		dataType: int64
+		isHidden
+		lineageTag: fa49aa21-1bee-4de6-885b-2ee600b9d7b0
+		summarizeBy: none
+		sourceColumn: delivery_date_key
+
+	column return_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 0dd0eaf8-ef63-400e-8f34-74744c2745a9
+		summarizeBy: none
+		sourceColumn: return_date_key
+
+	column user_key
+		dataType: int64
+		isHidden
+		lineageTag: bfc3c8d0-4eeb-481e-a804-45a02808b192
+		summarizeBy: none
+		sourceColumn: user_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: 7661f25b-9148-4298-b1f3-ba2f9be522b2
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column distribution_center_key
+		dataType: int64
+		isHidden
+		lineageTag: 7f4dc825-a89d-4914-8122-c7bbce8bc075
+		summarizeBy: none
+		sourceColumn: distribution_center_key
+
+	column return_amount
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 7caeb2c9-824e-411e-87e9-d458260915ba
+		summarizeBy: none
+		sourceColumn: return_amount
+
+	column cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: cbf17d3b-6f95-4955-9e6e-1f01042b5598
+		summarizeBy: none
+		sourceColumn: cost
+
+	column days_to_return
+		dataType: int64
+		lineageTag: 3f2c5e7d-c009-488c-91b3-c5f07ec86140
+		summarizeBy: none
+		sourceColumn: days_to_return
+
+	partition fact_returns = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ASUS\MSSQLSERVER01", "EcommerceDW"),
+				    gold_fact_returns = Source{[Schema="gold",Item="fact_returns"]}[Data]
+				in
+				    gold_fact_returns
+

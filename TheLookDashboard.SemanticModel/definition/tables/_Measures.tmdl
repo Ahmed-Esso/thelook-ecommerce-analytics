@@ -1,0 +1,181 @@
+table _Measures
+	lineageTag: a89a6a2a-4db0-43e5-b7b0-31f605b82537
+
+	measure 'Total Revenue' = SUM('fact_sales'[revenue])
+		formatString: \$#,##0
+		displayFolder: 01 Core KPIs
+		lineageTag: a250997f-b665-4798-8101-fd2814037898
+
+	measure 'Kept Revenue' = CALCULATE(SUM('fact_sales'[revenue]), 'dim_order_status'[is_cancelled] = FALSE(), 'dim_order_status'[is_returned] = FALSE())
+		formatString: \$#,##0
+		displayFolder: 01 Core KPIs
+		lineageTag: e62d2c39-a251-4ce3-bfc8-adad3dd4df63
+
+	measure 'Lost Revenue' = CALCULATE(SUM('fact_sales'[revenue]), 'dim_order_status'[is_cancelled] = TRUE() || 'dim_order_status'[is_returned] = TRUE())
+		formatString: \$#,##0
+		displayFolder: 01 Core KPIs
+		lineageTag: 3d76007b-bd73-444f-9c3f-36054bdcbe31
+
+	measure 'Net Profit' = CALCULATE(SUM('fact_sales'[profit]), 'dim_order_status'[is_cancelled] = FALSE(), 'dim_order_status'[is_returned] = FALSE())
+		formatString: \$#,##0
+		displayFolder: 01 Core KPIs
+		lineageTag: 4bfeba17-3039-48ee-ba91-9b06fe47e0e2
+
+	measure 'Profit Margin %' = DIVIDE([Net Profit], [Kept Revenue])
+		formatString: 0.0%
+		displayFolder: 01 Core KPIs
+		lineageTag: febc7d50-0c40-4239-ac62-be31053166c1
+
+	measure 'Total Orders' = DISTINCTCOUNT('fact_sales'[order_id])
+		formatString: #,##0
+		displayFolder: 01 Core KPIs
+		lineageTag: f3bd6d23-7980-4cbd-ac26-6b44b44f06aa
+
+	measure 'Active Users' = DISTINCTCOUNT('fact_sales'[user_key])
+		formatString: #,##0
+		displayFolder: 01 Core KPIs
+		lineageTag: f03985b0-6bf8-4774-8fb9-f9c6a4105a67
+
+	measure 'Web Sessions' = COUNTROWS('fact_web_sessions')
+		formatString: #,##0
+		displayFolder: 01 Core KPIs
+		lineageTag: fd1f27ad-e29d-406d-8ddd-3328caec5576
+
+	measure 'Purchase Sessions' = CALCULATE(COUNTROWS('fact_web_sessions'), 'fact_web_sessions'[reached_purchase] = TRUE())
+		formatString: #,##0
+		displayFolder: 01 Core KPIs
+		lineageTag: 50eb10de-ae01-48ea-93a2-4f29ebd8b086
+
+	measure 'Conversion Rate' = DIVIDE([Purchase Sessions], [Web Sessions])
+		formatString: 0.0%
+		displayFolder: 01 Core KPIs
+		lineageTag: 82d58e01-870d-45bb-a264-0bbbecf9f85e
+
+	measure 'Return Rate %' = DIVIDE(CALCULATE(COUNTROWS('fact_sales'), 'dim_order_status'[is_returned] = TRUE()), COUNTROWS('fact_sales'))
+		formatString: 0.0%
+		displayFolder: 01 Core KPIs
+		lineageTag: 0f6be9c6-5b0c-4d76-9743-2a88daaa755e
+
+	measure 'Unsold Stock Units' = CALCULATE(COUNTROWS('fact_inventory'), 'fact_inventory'[is_sold] = FALSE())
+		formatString: #,##0
+		displayFolder: 01 Core KPIs
+		lineageTag: 4d7a3e36-1db8-497f-8299-a274c23c42f5
+
+	measure 'Unsold Stock Value' = CALCULATE(SUM('fact_inventory'[unit_cost]), 'fact_inventory'[is_sold] = FALSE())
+		formatString: \$#,##0
+		displayFolder: 01 Core KPIs
+		lineageTag: 5d1b9104-f2e6-4efa-8716-1b3863c252cb
+
+	measure 'Revenue YoY %' =
+			VAR _y = IF(ISFILTERED('dim_date'[year_label]), MAX('dim_date'[year]), 2023)
+			VAR _curr = CALCULATE([Total Revenue], REMOVEFILTERS('dim_date'), 'dim_date'[year] = _y)
+			VAR _prev = CALCULATE([Total Revenue], REMOVEFILTERS('dim_date'), 'dim_date'[year] = _y - 1)
+			RETURN DIVIDE(_curr - _prev, _prev)
+		formatString: ▲ +0.0%;▼ -0.0%;0.0%
+		displayFolder: 02 Comparisons
+		lineageTag: ac31eba4-2962-40ef-8b0a-813903dfe0a7
+
+	measure 'Orders YoY %' =
+			VAR _y = IF(ISFILTERED('dim_date'[year_label]), MAX('dim_date'[year]), 2023)
+			VAR _curr = CALCULATE([Total Orders], REMOVEFILTERS('dim_date'), 'dim_date'[year] = _y)
+			VAR _prev = CALCULATE([Total Orders], REMOVEFILTERS('dim_date'), 'dim_date'[year] = _y - 1)
+			RETURN DIVIDE(_curr - _prev, _prev)
+		formatString: ▲ +0.0%;▼ -0.0%;0.0%
+		displayFolder: 02 Comparisons
+		lineageTag: 5a2f123f-2fdd-47b5-b692-c8316ba77808
+
+	measure 'Users YoY %' =
+			VAR _y = IF(ISFILTERED('dim_date'[year_label]), MAX('dim_date'[year]), 2023)
+			VAR _curr = CALCULATE([Active Users], REMOVEFILTERS('dim_date'), 'dim_date'[year] = _y)
+			VAR _prev = CALCULATE([Active Users], REMOVEFILTERS('dim_date'), 'dim_date'[year] = _y - 1)
+			RETURN DIVIDE(_curr - _prev, _prev)
+		formatString: ▲ +0.0%;▼ -0.0%;0.0%
+		displayFolder: 02 Comparisons
+		lineageTag: 0633a6b3-3ed0-48ab-b856-9efd85c4c8fd
+
+	measure 'Conversion vs Avg' =
+			VAR _allConv = CALCULATE([Conversion Rate], ALL('dim_date'), ALL('dim_user'))
+			RETURN ([Conversion Rate] - _allConv) * 100
+		formatString: ▲ +0.0" pts";▼ -0.0" pts";0.0" pts"
+		displayFolder: 02 Comparisons
+		lineageTag: d313035c-0df5-475b-ac44-203c5a8d1541
+
+	measure 'Margin vs Avg' =
+			VAR _allM = CALCULATE([Profit Margin %], ALL('dim_product'), ALL('dim_user'), ALL('dim_date'))
+			RETURN ([Profit Margin %] - _allM) * 100
+		formatString: ▲ +0.0" pts";▼ -0.0" pts";0.0" pts"
+		displayFolder: 02 Comparisons
+		lineageTag: 2d82dd8c-67ce-4fa3-be81-3e7938c90e7f
+
+	measure 'Return vs Avg' =
+			VAR _allR = CALCULATE([Return Rate %], ALL('dim_product'), ALL('dim_user'), ALL('dim_date'))
+			RETURN ([Return Rate %] - _allR) * 100
+		formatString: ▲ +0.0" pts";▼ -0.0" pts";0.0" pts"
+		displayFolder: 02 Comparisons
+		lineageTag: 086ef22a-f248-41d3-b39d-dc0e18a19c12
+
+	measure 'Unsold Share %' = DIVIDE([Unsold Stock Units], COUNTROWS('fact_inventory'))
+		formatString: 0.0%" unsold"
+		displayFolder: 02 Comparisons
+		lineageTag: 5579f23c-bcc1-47d9-9c3b-1bf21bf35afb
+
+	measure 'Top 5 Category Sales' =
+			IF(
+			    ISINSCOPE('dim_product'[category_short]),
+			    VAR _rk = RANKX(ALLSELECTED('dim_product'[category_short]), [Total Revenue], , DESC, Dense)
+			    RETURN IF(_rk <= 5, [Total Revenue]),
+			    [Total Revenue]
+			)
+		formatString: \$#,##0
+		displayFolder: 03 Chart Measures
+		lineageTag: 4a088627-278c-4af1-9aff-ed22ec02986d
+
+	measure 'Selected Category Margin %' =
+			IF(
+			    ISINSCOPE('dim_product'[category_short]),
+			    VAR _cnt = COUNTROWS('fact_sales')
+			    VAR _rkTop = RANKX(FILTER(ALLSELECTED('dim_product'[category_short]), CALCULATE(COUNTROWS('fact_sales')) >= 2500), [Profit Margin %], , DESC, Dense)
+			    VAR _rkBot = RANKX(FILTER(ALLSELECTED('dim_product'[category_short]), CALCULATE(COUNTROWS('fact_sales')) >= 2500), [Profit Margin %], , ASC, Dense)
+			    RETURN IF(_cnt >= 2500 && (_rkTop <= 4 || _rkBot <= 4), [Profit Margin %]),
+			    [Profit Margin %]
+			)
+		formatString: 0.0%
+		displayFolder: 03 Chart Measures
+		lineageTag: 9b91ec7a-af39-4da9-a343-496c6ad3e93b
+
+	measure 'Funnel Stage Sessions' =
+			SWITCH(
+			    SELECTEDVALUE('Web Funnel Stage'[stage_order]),
+			    1, CALCULATE(COUNTROWS('fact_web_sessions'), 'fact_web_sessions'[reached_product] = TRUE()),
+			    2, CALCULATE(COUNTROWS('fact_web_sessions'), 'fact_web_sessions'[reached_department] = TRUE()),
+			    3, CALCULATE(COUNTROWS('fact_web_sessions'), 'fact_web_sessions'[reached_cart] = TRUE()),
+			    4, [Purchase Sessions],
+			    5, CALCULATE(COUNTROWS('fact_web_sessions'), 'fact_web_sessions'[reached_cancel] = TRUE()),
+			    [Web Sessions]
+			)
+		formatString: #,##0
+		displayFolder: 03 Chart Measures
+		lineageTag: 33a602df-81f9-47ae-9171-350ef5c77f6f
+
+	measure 'Top 5 Hub Unsold Value' =
+			IF(
+			    ISINSCOPE('dim_distribution_center'[name]),
+			    VAR _rk = RANKX(ALLSELECTED('dim_distribution_center'[name]), [Unsold Stock Value], , DESC, Dense)
+			    RETURN IF(_rk <= 5, [Unsold Stock Value]),
+			    [Unsold Stock Value]
+			)
+		formatString: \$#,##0
+		displayFolder: 03 Chart Measures
+		lineageTag: b8a7d24b-a1ee-4ee8-9976-826a4625b5e7
+
+	column measure_anchor
+		dataType: int64
+		isHidden
+		lineageTag: 731aa41d-7002-4c8b-9bdd-f6b13d270043
+		summarizeBy: none
+		sourceColumn: measure_anchor
+
+	partition _Measures = m
+		mode: import
+		source = let Source = #table(type table [measure_anchor = Int64.Type], {{1}}) in Source
+

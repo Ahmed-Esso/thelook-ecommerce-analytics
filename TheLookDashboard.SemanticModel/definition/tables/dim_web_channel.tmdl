@@ -1,0 +1,31 @@
+table dim_web_channel
+	lineageTag: 0ba19ff0-f369-433a-8e77-1050aa0ab120
+
+	column web_channel_key
+		dataType: int64
+		isHidden
+		lineageTag: 82b4d110-56eb-45c9-860c-83309aac9468
+		summarizeBy: none
+		sourceColumn: web_channel_key
+
+	column browser
+		dataType: string
+		lineageTag: 682e81d4-bfa9-4656-9286-b6d4d0a5817c
+		summarizeBy: none
+		sourceColumn: browser
+
+	column traffic_source
+		dataType: string
+		lineageTag: 141f2460-25a6-467b-91af-8ab35bfd550d
+		summarizeBy: none
+		sourceColumn: traffic_source
+
+	partition dim_web_channel = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ASUS\MSSQLSERVER01", "EcommerceDW"),
+				    gold_dim_web_channel = Source{[Schema="gold",Item="dim_web_channel"]}[Data]
+				in
+				    gold_dim_web_channel
+

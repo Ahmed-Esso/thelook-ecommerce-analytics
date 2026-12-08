@@ -1,0 +1,118 @@
+table dim_user
+	lineageTag: 7c48f34c-e3d2-43d1-b230-6f620e04823b
+
+	column user_key
+		dataType: int64
+		isHidden
+		lineageTag: e8796feb-efac-4cac-8a8a-3d80d2b1e753
+		summarizeBy: none
+		sourceColumn: user_key
+
+	column user_id
+		dataType: int64
+		lineageTag: b38f2262-88ea-45a8-a8c2-6b6a7baf94dc
+		summarizeBy: none
+		sourceColumn: user_id
+
+	column full_name
+		dataType: string
+		lineageTag: ca635ab6-b53d-4d22-8efc-a18f824d8839
+		summarizeBy: none
+		sourceColumn: full_name
+
+	column age
+		dataType: int64
+		lineageTag: 14ed9138-c9ba-4f47-8db3-11b1768b0a16
+		summarizeBy: none
+		sourceColumn: age
+
+	column age_group
+		dataType: string
+		lineageTag: 0e706d37-2401-4a2c-a0dd-20f45bb26d5c
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column age_tier
+		dataType: string
+		lineageTag: 88d01600-c284-47ee-b17d-38f778644a4c
+		summarizeBy: none
+		sourceColumn: age_tier
+
+	column gender
+		dataType: string
+		lineageTag: f3a7022c-1075-420b-9741-267412655214
+		summarizeBy: none
+		sourceColumn: gender
+
+	column city
+		dataType: string
+		lineageTag: 1308cb6b-2c22-4ce9-b2a8-c18070dd87c8
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		lineageTag: 999f0024-ac0f-4cdb-b4ad-38394196d816
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+	column country
+		dataType: string
+		lineageTag: 0c9bc751-d294-450d-86df-62415cef900c
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	column postal_code
+		dataType: string
+		lineageTag: 0a3eb6c9-15dd-449a-8aea-cb3c520ecbb4
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: postal_code
+
+	column latitude
+		dataType: double
+		lineageTag: 0ca67b0c-695f-4793-9fa6-0c35ab7226aa
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		lineageTag: 014fce88-0d9c-4f82-9c3a-fcd4cb9c706f
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	column traffic_source
+		dataType: string
+		lineageTag: ec3ebe46-3aac-4d37-9e6f-48702ba9ca40
+		summarizeBy: none
+		sourceColumn: traffic_source
+
+	column registration_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 68a961bc-3e83-4599-9bde-092f17b72650
+		summarizeBy: none
+		sourceColumn: registration_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_user = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ASUS\MSSQLSERVER01", "EcommerceDW"),
+				    gold_dim_user = Source{[Schema="gold",Item="dim_user"]}[Data],
+				    AddedTier = Table.AddColumn(gold_dim_user, "age_tier", each
+				        if [age] = null then "Guest"
+				        else if [age] < 25 then "Under 25"
+				        else if [age] <= 39 then "25–39 yrs"
+				        else if [age] <= 54 then "40–54 yrs"
+				        else "55+ yrs", type text)
+				in
+				    AddedTier
+

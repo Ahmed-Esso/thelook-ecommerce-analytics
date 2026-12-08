@@ -1,0 +1,134 @@
+table fact_sales
+	lineageTag: 6b0ef592-78c2-45c9-abdf-9ca4bc5990d5
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		lineageTag: eb0768b2-d591-4e74-8cf2-19d4eaa7c931
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column order_id
+		dataType: int64
+		lineageTag: 617ef4b6-dfd6-4cac-969b-7c593b42d6b7
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column inventory_item_id
+		dataType: int64
+		isHidden
+		lineageTag: 0a60dfd8-e7f9-4758-8311-393baa3fbf13
+		summarizeBy: none
+		sourceColumn: inventory_item_id
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		lineageTag: ed10cf40-baa7-4a77-b3b1-100c331d92bd
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column ship_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 6396c8d3-45e1-42a0-8b6c-109de71d5812
+		summarizeBy: none
+		sourceColumn: ship_date_key
+
+	column delivery_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 46cb3425-040a-49b8-b17d-c4225ea71940
+		summarizeBy: none
+		sourceColumn: delivery_date_key
+
+	column return_date_key
+		dataType: int64
+		isHidden
+		lineageTag: e6496db9-bd3e-407d-85fb-cd2a31ebe2a1
+		summarizeBy: none
+		sourceColumn: return_date_key
+
+	column user_key
+		dataType: int64
+		isHidden
+		lineageTag: d73305d8-c8ff-427e-9654-483f6ae7636a
+		summarizeBy: none
+		sourceColumn: user_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: e6ffb603-4029-4928-ab56-90f5c404368c
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column distribution_center_key
+		dataType: int64
+		isHidden
+		lineageTag: f4d4b2bc-f4c3-42ab-9f71-61b5c1995541
+		summarizeBy: none
+		sourceColumn: distribution_center_key
+
+	column order_status_key
+		dataType: int64
+		isHidden
+		lineageTag: 62c6d467-55cc-4eca-abb8-398a484eed31
+		summarizeBy: none
+		sourceColumn: order_status_key
+
+	column quantity
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f3b565bf-7e9a-4219-9e99-1dac762da371
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column revenue
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: dcfda05d-63ed-4511-b9c4-663529e60fad
+		summarizeBy: none
+		sourceColumn: revenue
+
+	column cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 80dd9b63-6280-4eea-8eb4-2654607a40fd
+		summarizeBy: none
+		sourceColumn: cost
+
+	column profit
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: f675469a-bc94-4a6a-a8bf-ae256f2ac429
+		summarizeBy: none
+		sourceColumn: profit
+
+	column shipping_days
+		dataType: int64
+		lineageTag: 5be6d191-be3c-4287-8490-1a1787ba44d7
+		summarizeBy: none
+		sourceColumn: shipping_days
+
+	column delivery_days
+		dataType: int64
+		lineageTag: c649eae2-ee90-4b22-81ac-4c8a2cdcdb7e
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+	column fulfillment_days
+		dataType: int64
+		lineageTag: 5f3911b8-bca3-4d63-abcb-b24361171ed0
+		summarizeBy: none
+		sourceColumn: fulfillment_days
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ASUS\MSSQLSERVER01", "EcommerceDW"),
+				    gold_fact_sales = Source{[Schema="gold",Item="fact_sales"]}[Data]
+				in
+				    gold_fact_sales
+

@@ -1,0 +1,60 @@
+relationship 3f953923-d0d6-4381-af21-3551bca28c3e
+	fromColumn: fact_sales.order_date_key
+	toColumn: dim_date.date_key
+
+relationship a280fd90-53b2-4fb7-91c4-9c994c205656
+	fromColumn: fact_sales.user_key
+	toColumn: dim_user.user_key
+
+relationship 24a9ec11-fedc-495f-a98c-cc3329ae0d6b
+	fromColumn: fact_sales.product_key
+	toColumn: dim_product.product_key
+
+relationship a93dbece-3afb-4349-a794-fa4ad643f305
+	fromColumn: fact_sales.distribution_center_key
+	toColumn: dim_distribution_center.distribution_center_key
+
+relationship f0dece62-f9e9-4917-88ec-ed233331f6c3
+	fromColumn: fact_sales.order_status_key
+	toColumn: dim_order_status.order_status_key
+
+relationship 883c81d3-4638-4b38-a457-83170a30dc3a
+	fromColumn: fact_returns.return_date_key
+	toColumn: dim_date.date_key
+
+relationship 023c2850-2b07-4a9e-ab87-3e1ffc86f756
+	fromColumn: fact_returns.user_key
+	toColumn: dim_user.user_key
+
+relationship 40ae9250-cee4-428e-a894-6ecf197ce3c0
+	fromColumn: fact_returns.product_key
+	toColumn: dim_product.product_key
+
+relationship d4be75bb-7c79-48cc-884b-93fb99303ec5
+	fromColumn: fact_returns.distribution_center_key
+	toColumn: dim_distribution_center.distribution_center_key
+
+relationship 9ccd90da-cd47-4630-9439-f23da453f26c
+	fromColumn: fact_inventory.created_date_key
+	toColumn: dim_date.date_key
+
+relationship 8b91281e-41b2-4d23-8066-acc007ad02ee
+	fromColumn: fact_inventory.product_key
+	toColumn: dim_product.product_key
+
+relationship aa9d8f88-09b9-454e-bd14-15d1fa2728fd
+	fromColumn: fact_inventory.distribution_center_key
+	toColumn: dim_distribution_center.distribution_center_key
+
+relationship abe70a52-45fb-41ed-abf5-af541bf5514e
+	fromColumn: fact_web_sessions.session_date_key
+	toColumn: dim_date.date_key
+
+relationship f3808def-f7ad-44cf-913e-b8c0c62a7a83
+	fromColumn: fact_web_sessions.user_key
+	toColumn: dim_user.user_key
+
+relationship a428e7b8-f146-46e3-93f2-a48b80bd90a7
+	fromColumn: fact_web_sessions.web_channel_key
+	toColumn: dim_web_channel.web_channel_key
+

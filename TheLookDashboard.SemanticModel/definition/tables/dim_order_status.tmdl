@@ -1,0 +1,43 @@
+table dim_order_status
+	lineageTag: 6851a82e-89fb-4a1d-ac28-1f3734f2fe10
+
+	column order_status_key
+		dataType: int64
+		isHidden
+		lineageTag: 0cf40bc2-fd8e-4fe7-8c4e-c156b021691f
+		summarizeBy: none
+		sourceColumn: order_status_key
+
+	column status
+		dataType: string
+		lineageTag: bd5b84d3-4a67-4481-8f9f-6f237d40ad4a
+		summarizeBy: none
+		sourceColumn: status
+
+	column is_completed
+		dataType: boolean
+		lineageTag: 738dca53-20cc-403c-abc6-802d0d9b90f5
+		summarizeBy: none
+		sourceColumn: is_completed
+
+	column is_returned
+		dataType: boolean
+		lineageTag: 43274292-e464-4c3f-bd42-e40eaa5f975c
+		summarizeBy: none
+		sourceColumn: is_returned
+
+	column is_cancelled
+		dataType: boolean
+		lineageTag: c65a4501-287b-412f-8b99-188207ce9399
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+	partition dim_order_status = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ASUS\MSSQLSERVER01", "EcommerceDW"),
+				    gold_dim_order_status = Source{[Schema="gold",Item="dim_order_status"]}[Data]
+				in
+				    gold_dim_order_status
+

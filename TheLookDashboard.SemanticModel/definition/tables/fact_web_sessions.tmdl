@@ -1,0 +1,87 @@
+table fact_web_sessions
+	lineageTag: 2b0ce205-c263-471c-a5ca-ee5f84984ca8
+
+	column session_id
+		dataType: string
+		lineageTag: a93f2c81-a5be-4fdd-9a53-2d6f2e972b94
+		summarizeBy: none
+		sourceColumn: session_id
+
+	column session_date_key
+		dataType: int64
+		isHidden
+		lineageTag: a1a1f590-ce15-4683-9820-82b8055908b0
+		summarizeBy: none
+		sourceColumn: session_date_key
+
+	column user_key
+		dataType: int64
+		isHidden
+		lineageTag: 1662808a-5d7a-4cd8-9c33-cc30b9423bf4
+		summarizeBy: none
+		sourceColumn: user_key
+
+	column web_channel_key
+		dataType: int64
+		isHidden
+		lineageTag: e1fbcb95-ef9a-47a1-a4ba-f18f1ddd1c55
+		summarizeBy: none
+		sourceColumn: web_channel_key
+
+	column event_count
+		dataType: int64
+		lineageTag: f83d2e1c-9270-46e8-80a9-b7119d552448
+		summarizeBy: none
+		sourceColumn: event_count
+
+	column session_duration_sec
+		dataType: int64
+		lineageTag: 6b23a134-aae9-4358-9984-45e4766e5f5a
+		summarizeBy: none
+		sourceColumn: session_duration_sec
+
+	column reached_home
+		dataType: boolean
+		lineageTag: 216e13d0-02a3-4751-b0ec-98fa80368a9f
+		summarizeBy: none
+		sourceColumn: reached_home
+
+	column reached_department
+		dataType: boolean
+		lineageTag: 895cb41a-d9fa-4765-b8e3-fb015caff3c8
+		summarizeBy: none
+		sourceColumn: reached_department
+
+	column reached_product
+		dataType: boolean
+		lineageTag: a5e4595a-6b94-4bd2-9001-6a0d2137d415
+		summarizeBy: none
+		sourceColumn: reached_product
+
+	column reached_cart
+		dataType: boolean
+		lineageTag: 9dcf8fec-fee7-4f7c-b56f-b84a18fbe9a8
+		summarizeBy: none
+		sourceColumn: reached_cart
+
+	column reached_purchase
+		dataType: boolean
+		lineageTag: 6a49247c-411e-4fe7-b69b-b98adf9e5828
+		summarizeBy: none
+		sourceColumn: reached_purchase
+
+	column reached_cancel
+		dataType: boolean
+		lineageTag: 2c1f0c61-51f8-4162-b794-a1a7c4d3c64f
+		summarizeBy: none
+		sourceColumn: reached_cancel
+
+	partition fact_web_sessions = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ASUS\MSSQLSERVER01", "EcommerceDW"),
+				    gold_fact_web_sessions = Source{[Schema="gold",Item="fact_web_sessions"]}[Data]
+				in
+				    gold_fact_web_sessions
+

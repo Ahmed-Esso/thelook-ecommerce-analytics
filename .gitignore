@@ -1,0 +1,15 @@
+# Raw CSV datasets (exceed GitHub 100 MB limit; download from Kaggle / BigQuery theLook eCommerce)
+*.csv
+
+# Power BI Desktop local user settings & cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.abf
+
+# Personal defense study guide PDF
+TheLook_Defense_Guide_SQL_DAX.pdf
+
+# OS / Editor artifacts
+.~lock.*
+.DS_Store
+Thumbs.db

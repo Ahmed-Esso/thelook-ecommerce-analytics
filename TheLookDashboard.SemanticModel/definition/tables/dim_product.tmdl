@@ -1,0 +1,100 @@
+table dim_product
+	lineageTag: 22dfc1e9-0dda-4ad3-a1fa-0caf53dd1c00
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: 18d7acfa-0b39-4de6-9aa0-a2bfd88bd882
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column product_id
+		dataType: int64
+		lineageTag: 89b1d656-6443-483a-ab62-449b1cf67686
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: cf07f412-2355-40fd-849f-5737ff36a7d7
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: 2664c452-e0c9-496a-905c-9cd4821ed491
+		summarizeBy: none
+		sourceColumn: category
+
+	column category_short
+		dataType: string
+		lineageTag: baa9a37a-375c-433b-ae7e-ea823aafe941
+		summarizeBy: none
+		sourceColumn: category_short
+
+	column brand
+		dataType: string
+		lineageTag: af422695-8b15-40c1-ad87-83d1c5808482
+		summarizeBy: none
+		sourceColumn: brand
+
+	column department
+		dataType: string
+		lineageTag: a9eb480b-0b5e-4dd6-b603-3e00630e1379
+		summarizeBy: none
+		sourceColumn: department
+
+	column sku
+		dataType: string
+		lineageTag: 85fca40e-e219-4ba1-b52f-a0c32bc73d37
+		summarizeBy: none
+		sourceColumn: sku
+
+	column unit_cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 6b8ffcf5-be59-46c7-a2db-9ccb520fe92d
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	column retail_price
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 5ded6741-9595-4e84-a973-ae8df3001769
+		summarizeBy: none
+		sourceColumn: retail_price
+
+	column unit_margin
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 1082c4a6-e5d7-4049-8d87-8d1906d0e013
+		summarizeBy: none
+		sourceColumn: unit_margin
+
+	column distribution_center_key
+		dataType: int64
+		isHidden
+		lineageTag: 8accb38b-7f8f-4bea-a601-dcdd039c1143
+		summarizeBy: none
+		sourceColumn: distribution_center_key
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ASUS\MSSQLSERVER01", "EcommerceDW"),
+				    gold_dim_product = Source{[Schema="gold",Item="dim_product"]}[Data],
+				    ShortCat = Table.AddColumn(gold_dim_product, "category_short", each
+				        if [category] = "Outerwear & Coats" then "Outerwear"
+				        else if [category] = "Fashion Hoodies & Sweatshirts" then "Hoodies"
+				        else if [category] = "Suits & Sport Coats" then "Suits"
+				        else if [category] = "Sleep & Lounge" then "Loungewear"
+				        else if [category] = "Tops & Tees" then "Tops & Tees"
+				        else if [category] = "Blazers & Jackets" then "Blazers"
+				        else if [category] = "Pants & Capris" then "Capris"
+				        else if [category] = "Socks & Hosiery" then "Hosiery"
+				        else if [category] = "Jumpsuits & Rompers" then "Jumpsuits"
+				        else [category], type text)
+				in
+				    ShortCat
+

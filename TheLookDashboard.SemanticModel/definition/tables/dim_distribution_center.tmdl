@@ -1,0 +1,39 @@
+table dim_distribution_center
+	lineageTag: 2db5577e-07e5-4990-bf07-82c8382bd08a
+
+	column distribution_center_key
+		dataType: int64
+		isHidden
+		lineageTag: a7dcb039-ae48-417d-aeaf-1bf7d69d7d88
+		summarizeBy: none
+		sourceColumn: distribution_center_key
+
+	column name
+		dataType: string
+		lineageTag: 1c811516-c7ab-4171-b8fc-ee0f70d4c666
+		summarizeBy: none
+		sourceColumn: name
+
+	column latitude
+		dataType: double
+		lineageTag: c525260f-0151-4421-a57e-0b2d1e629863
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		lineageTag: 41b268dd-d648-4fb5-8796-213d6226811d
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	partition dim_distribution_center = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ASUS\MSSQLSERVER01", "EcommerceDW"),
+				    gold_dim_distribution_center = Source{[Schema="gold",Item="dim_distribution_center"]}[Data]
+				in
+				    gold_dim_distribution_center
+

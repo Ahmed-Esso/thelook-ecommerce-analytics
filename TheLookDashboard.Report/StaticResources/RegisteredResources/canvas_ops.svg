@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="paperDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r="0.65" fill="#E5DEC9" opacity="0.55"/>
+      <circle cx="16" cy="18" r="0.55" fill="#DFD6BF" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#F7F2E8"/>
+  <rect width="1600" height="900" fill="url(#paperDots)"/>
+
+  <!-- Brand Wordmark & Fashion Hanger/Bag Illustration -->
+  <text x="52" y="96" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="900" fill="#1C1B19" letter-spacing="0.5">THE LOOK</text>
+  <text x="55" y="126" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-size="18.5" font-weight="600" fill="#1C1B19" letter-spacing="2.2">FASHION E-COMMERCE</text>
+
+  <g transform="translate(378, 18)">
+    <ellipse cx="64" cy="126" rx="46" ry="6" fill="#E4DCCB"/>
+    <path d="M58 26 C58 12, 75 12, 75 23 C75 31, 64 33, 64 41" fill="none" stroke="#1C1B19" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M64 41 L12 69 C6 72, 9 80, 17 80 L111 80 C119 80, 122 72, 116 69 Z" fill="#FCFAF6" stroke="#1C1B19" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M64 46 L22 69 L106 69 Z" fill="#F7F2E8" stroke="#D84732" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M49 62 C49 44, 73 44, 73 62" fill="none" stroke="#1C1B19" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M43 65 C43 47, 67 47, 67 65" fill="none" stroke="#1C1B19" stroke-width="3.2" stroke-linecap="round"/>
+    <polygon points="32,63 86,61 93,122 25,123" fill="#D84732" stroke="#1C1B19" stroke-width="3.3" stroke-linejoin="round"/>
+    <polygon points="86,61 98,66 105,118 93,122" fill="#A93221" stroke="#1C1B19" stroke-width="3.3" stroke-linejoin="round"/>
+    <line x1="92" y1="92" x2="98" y2="119" stroke="#1C1B19" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="36" y1="69" x2="31" y2="115" stroke="#F49D8E" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  
+  <rect x="602" y="54" width="220" height="56" rx="3" fill="#1C1B19"/>
+  <rect x="596" y="48" width="220" height="56" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="2.8"/>
+  <text x="608" y="81" font-family="Segoe UI Bold, Trebuchet MS, sans-serif" font-size="13" font-weight="700" fill="#1C1B19">Dept</text>
+  <line x1="664" y1="58" x2="664" y2="94" stroke="#E5DEC9" stroke-width="1.5"/>
+  <rect x="842" y="54" width="220" height="56" rx="3" fill="#1C1B19"/>
+  <rect x="836" y="48" width="220" height="56" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="2.8"/>
+  <text x="848" y="81" font-family="Segoe UI Bold, Trebuchet MS, sans-serif" font-size="13" font-weight="700" fill="#1C1B19">Status</text>
+  <line x1="904" y1="58" x2="904" y2="94" stroke="#E5DEC9" stroke-width="1.5"/>
+  <rect x="1082" y="54" width="220" height="56" rx="3" fill="#1C1B19"/>
+  <rect x="1076" y="48" width="220" height="56" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="2.8"/>
+  <text x="1088" y="81" font-family="Segoe UI Bold, Trebuchet MS, sans-serif" font-size="13" font-weight="700" fill="#1C1B19">Country</text>
+  <line x1="1144" y1="58" x2="1144" y2="94" stroke="#E5DEC9" stroke-width="1.5"/>
+  <rect x="1322" y="54" width="220" height="56" rx="3" fill="#1C1B19"/>
+  <rect x="1316" y="48" width="220" height="56" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="2.8"/>
+  <text x="1328" y="81" font-family="Segoe UI Bold, Trebuchet MS, sans-serif" font-size="13" font-weight="700" fill="#1C1B19">Year</text>
+  <line x1="1384" y1="58" x2="1384" y2="94" stroke="#E5DEC9" stroke-width="1.5"/>
+  
+  
+  <rect x="59" y="203" width="222" height="158" rx="3" fill="#1C1B19"/>
+  <rect x="52" y="196" width="222" height="158" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="2.8"/>
+  <!-- Empty Ribbon Frame (Live dynamic arrow sits right inside this ribbon!) -->
+  <path d="M234 190 H262 V228 L248 220 L234 228 Z"
+        fill="#D84732" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="157.0" y="234" text-anchor="middle" font-family="Segoe UI Semibold, Trebuchet MS, sans-serif" font-size="15.5" font-weight="600" fill="#1C1B19">Net Profit</text>
+  
+  <rect x="301" y="203" width="222" height="158" rx="3" fill="#1C1B19"/>
+  <rect x="294" y="196" width="222" height="158" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="2.8"/>
+  <!-- Empty Ribbon Frame (Live dynamic arrow sits right inside this ribbon!) -->
+  <path d="M476 190 H504 V228 L490 220 L476 228 Z"
+        fill="#ECA43B" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="399.0" y="234" text-anchor="middle" font-family="Segoe UI Semibold, Trebuchet MS, sans-serif" font-size="15.5" font-weight="600" fill="#1C1B19">Profit Margin</text>
+  
+  <rect x="543" y="203" width="222" height="158" rx="3" fill="#1C1B19"/>
+  <rect x="536" y="196" width="222" height="158" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="2.8"/>
+  <!-- Empty Ribbon Frame (Live dynamic arrow sits right inside this ribbon!) -->
+  <path d="M718 190 H746 V228 L732 220 L718 228 Z"
+        fill="#4A8894" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="641.0" y="234" text-anchor="middle" font-family="Segoe UI Semibold, Trebuchet MS, sans-serif" font-size="15.5" font-weight="600" fill="#1C1B19">Return Rate</text>
+  
+  <rect x="785" y="203" width="222" height="158" rx="3" fill="#1C1B19"/>
+  <rect x="778" y="196" width="222" height="158" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="2.8"/>
+  <!-- Empty Ribbon Frame (Live dynamic arrow sits right inside this ribbon!) -->
+  <path d="M960 190 H988 V228 L974 220 L960 228 Z"
+        fill="#5B9A7D" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="883.0" y="234" text-anchor="middle" font-family="Segoe UI Semibold, Trebuchet MS, sans-serif" font-size="15.5" font-weight="600" fill="#1C1B19">Unsold Stock</text>
+  <!-- Bottom Left Card: Real Category Margin Variance (39.6% to 62.1%!) -->
+  
+  <rect x="60" y="394" width="462" height="466" rx="3" fill="#1C1B19"/>
+  <rect x="52" y="386" width="462" height="466" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="3"/>
+  <text x="76" y="424" font-family="Segoe UI Bold, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#1C1B19">Margin % Spread by Category</text>
+
+  <!-- Bottom Center Card: Step-Down Web Conversion Funnel -->
+  
+  <rect x="546" y="394" width="462" height="466" rx="3" fill="#1C1B19"/>
+  <rect x="538" y="386" width="462" height="466" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="3"/>
+  <text x="562" y="424" font-family="Segoe UI Bold, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#1C1B19">Web Journey Funnel (Sessions)</text>
+
+  <!-- Right Top Card: Unsold Stock Capital by US Hub -->
+  
+  <rect x="1040" y="156" width="516" height="344" rx="3" fill="#1C1B19"/>
+  <rect x="1032" y="148" width="516" height="344" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="3"/>
+  <text x="1058" y="188" font-family="Segoe UI Bold, Trebuchet MS, sans-serif" font-size="20.5" font-weight="700" fill="#1C1B19">Unsold Stock by US Hub</text>
+
+  <!-- Right Bottom Card: Orders by Fulfillment Status -->
+  
+  <rect x="1040" y="528" width="516" height="332" rx="3" fill="#1C1B19"/>
+  <rect x="1032" y="520" width="516" height="332" rx="3" fill="#FCFAF6" stroke="#1C1B19" stroke-width="3"/>
+  <text x="1058" y="560" font-family="Segoe UI Bold, Trebuchet MS, sans-serif" font-size="20.5" font-weight="700" fill="#1C1B19">Orders by Status</text>
+</svg>

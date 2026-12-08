@@ -1,0 +1,73 @@
+table fact_inventory
+	lineageTag: 1b146cf6-9de9-4f42-a6ab-86da53647e9d
+
+	column inventory_item_id
+		dataType: int64
+		isHidden
+		lineageTag: 974b5c74-fb8d-40d5-b5ca-8dd9f0a30ad1
+		summarizeBy: none
+		sourceColumn: inventory_item_id
+
+	column created_date_key
+		dataType: int64
+		isHidden
+		lineageTag: ef55c842-69db-4fcc-be5f-4b3a3f9921a4
+		summarizeBy: none
+		sourceColumn: created_date_key
+
+	column sold_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 733ae7ec-6f43-41c7-aafb-c0b6dda9d207
+		summarizeBy: none
+		sourceColumn: sold_date_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: 11224d4a-d7ea-4c89-bcf7-79b825b14347
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column distribution_center_key
+		dataType: int64
+		isHidden
+		lineageTag: 566b97f7-89cd-4428-a181-8a9fb0576ed2
+		summarizeBy: none
+		sourceColumn: distribution_center_key
+
+	column unit_cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: b67184aa-25a6-404d-8301-3ad33a0a4df5
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	column retail_price
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: 2af8510b-a045-48f0-9bf0-f499e5965196
+		summarizeBy: none
+		sourceColumn: retail_price
+
+	column is_sold
+		dataType: boolean
+		lineageTag: f578bf38-2f64-4f23-a5ce-d26c4e4795e1
+		summarizeBy: none
+		sourceColumn: is_sold
+
+	column days_in_stock
+		dataType: int64
+		lineageTag: 1f3e9e7a-ea27-46e9-942f-fe9fdf4cf6fe
+		summarizeBy: none
+		sourceColumn: days_in_stock
+
+	partition fact_inventory = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ASUS\MSSQLSERVER01", "EcommerceDW"),
+				    gold_fact_inventory = Source{[Schema="gold",Item="fact_inventory"]}[Data]
+				in
+				    gold_fact_inventory
+
